@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Keep an Aevum testnet payment and its refunds on one shared receipt.">
+    <meta name="theme-color" content="#171817">
+    <title>Return Receipt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">↶</span>Return Receipt</a>
+      <div class="topbar-tools">
+        <span class="network"><span aria-hidden="true"></span><span id="network-label">Local preview</span></span>
+        <button type="button" id="wallet" class="secondary" hidden>Connect test wallet</button>
+      </div>
+    </header>
+
+    <main class="shell workbench">
+      <section class="overview" aria-labelledby="page-title">
+        <span class="mono label">Stablecoin payment records</span>
+        <h1 id="page-title">Keep the refund with the payment.</h1>
+        <p class="intro">When a supplier ships less than you ordered, both sides can see what was paid, what came back, and how much stayed with the supplier.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="try-refund">Try a sample refund <span aria-hidden="true">↗</span></button>
+          <button type="button" class="secondary" id="new-payment" hidden>Record test payment</button>
+        </div>
+
+        <form id="find-receipt" class="form-stack" hidden>
+          <label for="receipt-query">Open a receipt</label>
+          <div class="field-row">
+            <input id="receipt-query" type="text" placeholder="Receipt link or ID" autocomplete="off" required>
+            <button type="submit" class="secondary">Open</button>
+          </div>
+        </form>
+
+        <form id="pay-form" class="form-stack" hidden>
+          <label for="supplier-address">Supplier’s Aevum address</label>
+          <input id="supplier-address" placeholder="0x…" type="text" autocomplete="off" required>
+          <label for="payment-amount">Amount in tUSD8</label>
+          <input id="payment-amount" placeholder="0.80" type="text" inputmode="decimal" autocomplete="off" required>
+          <p class="small">Check the recipient and amount. Your wallet will ask you to authorize the exact amount and confirm the payment.</p>
+          <button type="submit" class="primary">Confirm in wallet</button>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <a id="pending-link" class="pending-link" target="_blank" rel="noopener noreferrer" hidden>Check the submitted transaction ↗</a>
+      </section>
+
+      <section class="receipt" aria-labelledby="receipt-title">
+        <header class="paper-header">
+          <div>
+            <p class="mono label" id="receipt-source">Example receipt</p>
+            <h2 id="receipt-title">Workshop parts</h2>
+          </div>
+          <p class="receipt-state" id="receipt-state">Partially refunded</p>
+        </header>
+        <p class="receipt-context" id="receipt-context">The supplier returned payment for the parts they couldn’t ship.</p>
+        <dl class="totals">
+          <div><dt>Paid</dt><dd id="paid-total">0.80</dd></div>
+          <div><dt>Returned</dt><dd id="refund-total">0.25</dd></div>
+          <div class="net"><dt>Supplier kept</dt><dd id="net-total">0.55</dd></div>
+        </dl>
+        <div class="activity-header"><h3>Receipt history</h3><span class="mono">tUSD8</span></div>
+        <ol class="activity" id="activity"></ol>
+        <p class="small" id="activity-note"></p>
+        <form class="form-stack receipt-form" id="return-form" hidden>
+          <label for="return-amount" id="return-label">Refund amount</label>
+          <div class="field-row">
+            <input id="return-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.10" required>
+            <button type="submit" class="primary" id="return-submit">Preview refund</button>
+          </div>
+          <p class="small" id="return-note"></p>
+        </form>
+        <p class="receipt-status" id="return-status" role="status" aria-live="polite"></p>
+        <div class="receipt-actions">
+          <button id="copy-receipt" type="button" class="text-button" hidden>Copy receipt link</button>
+          <button id="view-sample" type="button" class="text-button" hidden>Back to sample</button>
+          <button id="reset-sample" type="button" class="text-button" hidden>Reset sample</button>
+          <button id="open-testnet-example" type="button" class="text-button" hidden>Open testnet example</button>
+        </div>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <p>Aevum test tokens only.</p>
+      <a href="https://qday.io/builder-challenge" target="_blank" rel="noopener noreferrer">Aevum Builder Challenge ↗</a>
+    </footer>
+  </body>
+</html>
