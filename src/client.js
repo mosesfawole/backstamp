@@ -1,5 +1,6 @@
 import {
-  createPublicClient, createWalletClient, custom, encodeAbiParameters, getAddress,
+  createPublicClient, createWalletClient, custom, decodeEventLog, encodeAbiParameters,
+  encodeEventTopics, getAddress,
   http, isAddress, keccak256, parseUnits, zeroAddress
 } from 'viem';
 import { aevum, receiptAbi, stablecoin, tokenAbi } from './chain.js';
@@ -64,18 +65,54 @@ export function hasRefund(id, nonce) {
 }
 
 export async function getHistory(id) {
-  const filter = {
-    address: registry, abi: receiptAbi, fromBlock: BigInt(deployment.block), args: { id }, strict: true
-  };
-  const [payments, refunds] = await Promise.all([
-    publicClient.getContractEvents({ ...filter, eventName: 'PaymentRecorded' }),
-    publicClient.getContractEvents({ ...filter, eventName: 'RefundRecorded' })
-  ]);
-  return [
-    ...payments.map(log => ({ label: 'Original payment', ...log })),
-    ...refunds.map(log => ({ label: 'Partial refund', ...log }))
-  ].sort((left, right) => Number(left.blockNumber - right.blockNumber) || left.logIndex - right.logIndex)
-    .map(log => ({ label: log.label, amount: log.args.amount, hash: log.transactionHash }));
+  const eventLabels = [
+    ['PaymentRecorded', 'Original payment'],
+    ['RefundRecorded', 'Partial refund']
+  ];
+  // The explorer indexes historical logs independently of the RPC's block-range limit.
+  const groups = await Promise.all(eventLabels.map(async ([eventName, label]) => {
+    const [topic0, topic1] = encodeEventTopics({ abi: receiptAbi, eventName, args: { id } });
+    const query = new URLSearchParams({
+      module: 'logs',
+      action: 'getLogs',
+      address: registry,
+      fromBlock: String(deployment.block),
+      toBlock: 'latest',
+      topic0,
+      topic1,
+      topic0_1_opr: 'and'
+    });
+    const response = await fetch(explorer + '/api?' + query, {
+      signal: AbortSignal.timeout(10_000)
+    });
+    if (!response.ok) throw new Error('Aevum Explorer history is unavailable.');
+    const { status, result } = await response.json();
+    if (!Array.isArray(result) || (status !== '1' && result.length !== 0)) {
+      throw new Error('Aevum Explorer returned an invalid history response.');
+    }
+
+    return result.map(log => {
+      const event = decodeEventLog({
+        abi: receiptAbi,
+        data: log.data,
+        topics: log.topics.filter(Boolean)
+      });
+      if (event.eventName !== eventName || event.args.id?.toLowerCase() !== id.toLowerCase()) {
+        throw new Error('Aevum Explorer returned an unrelated event.');
+      }
+      return {
+        label,
+        amount: event.args.amount,
+        hash: log.transactionHash,
+        blockNumber: BigInt(log.blockNumber),
+        logIndex: BigInt(log.logIndex)
+      };
+    });
+  }));
+
+  return groups.flat()
+    .sort((left, right) => Number(left.blockNumber - right.blockNumber) || Number(left.logIndex - right.logIndex))
+    .map(({ label, amount, hash }) => ({ label, amount, hash }));
 }
 
 function call(functionName, args) {

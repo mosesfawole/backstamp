@@ -1,8 +1,8 @@
-# Return Receipt
+# Backstamp
 
-Return Receipt is a small Aevum testnet app for a buyer and supplier using their own wallets. It links refunds to the original transaction so both parties can see the amount paid, the amount returned and the amount the supplier kept.
+Backstamp is a small Aevum testnet app for a buyer and supplier using their own wallets. It links refunds to the original transaction so both parties can see the amount paid, the amount returned and the amount the supplier kept.
 
-[Live app](https://mosesfawole.github.io/aevum-return-receipt/) · [42-second demo](https://mosesfawole.github.io/aevum-return-receipt/return-receipt-demo.mp4)
+[Live app](https://mosesfawole.github.io/backstamp/) · [42-second demo](https://mosesfawole.github.io/backstamp/backstamp-demo.mp4)
 
 ## Try it locally
 
@@ -18,7 +18,7 @@ A public receipt contains wallet addresses, amounts and transaction events. It c
 
 ## Aevum integration
 
-The app targets QDay Aevum Testnet, chain 44005. Its transfer currency is the published six-decimal tUSD8 token at `0x456569838f1d43009A91ebA4263147Afd7233483`. The website reads receipt balances and transaction events using viem. A connected Ethereum wallet signs writes on Aevum Testnet.
+The app targets QDay Aevum Testnet, chain 44005. Its transfer currency is the published six-decimal tUSD8 token at `0x456569838f1d43009A91ebA4263147Afd7233483`. The website reads receipt balances over the Aevum RPC and uses Aevum Explorer’s indexed logs for transaction history. viem decodes the events and connects the wallet. A connected Ethereum wallet signs writes on Aevum Testnet.
 
 Run `node scripts/test-wallets.mjs` once to generate dedicated test addresses and print the buyer’s public address. It keeps the keys in the ignored `.env.aevum` file. The demonstrator needs at least 0.10 tQDAY and 0.80 tUSD8 in the demo buyer wallet. The organizer publishes a free Discord faucet for verified members. Use Aevum test tokens for this demo.
 

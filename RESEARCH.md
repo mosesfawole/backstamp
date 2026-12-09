@@ -1,4 +1,4 @@
-# Return Receipt research — December 9, 2026
+# Backstamp research — December 9, 2026
 
 ## Buyer and problem
 
@@ -24,5 +24,5 @@ The official RPC responded on chain ID 44005. The official tUSD8 contract return
 
 ## UI reference
 
-[Swiper by Stefan at Pixco](https://www.framer.com/marketplace/templates/swiper/) is a free Framer finance template. Its live preview pairs an ink-dark canvas and clear type hierarchy with a legible specimen of the product. Return Receipt uses that relationship between explanation and evidence, adapting it to a paper-like ledger with paid, returned and retained amounts and the corresponding activity. The template is visual reference material.
+[Swiper by Stefan at Pixco](https://www.framer.com/marketplace/templates/swiper/) is a free Framer finance template. Its live preview pairs an ink-dark canvas and clear type hierarchy with a legible specimen of the product. Backstamp uses that relationship between explanation and evidence, adapting it to a paper-like ledger with paid, returned and retained amounts and the corresponding activity. The template is visual reference material.
 
