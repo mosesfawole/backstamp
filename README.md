@@ -2,6 +2,8 @@
 
 Return Receipt is a small Aevum testnet app for a buyer and supplier using their own wallets. It links refunds to the original transaction so both parties can see the amount paid, the amount returned and the amount the supplier kept.
 
+[Live app](https://mosesfawole.github.io/aevum-return-receipt/) · [42-second demo](https://mosesfawole.github.io/aevum-return-receipt/return-receipt-demo.mp4)
+
 ## Try it locally
 
 Use Node 24 and run `npm ci` followed by `npm run dev`. Open the published local address. Select **Try a sample refund** and enter `0.10`. The sample receipt will show `0.35` returned and `0.45` retained. The sample intentionally runs in the browser with fictional amounts.
@@ -24,7 +26,7 @@ Once funded, run `node --env-file=.env.aevum scripts/prove-live.mjs`. It deploys
 
 The contract is deployed on Aevum Testnet. The example receipt records a payment of 0.80 tUSD8 and a refund of 0.25 tUSD8. The supplier retained 0.55 tUSD8. QDay’s official Discord faucet supplied all demo funds at no cost.
 
-- [Receipt contract](https://explorer-test.qday.info/address/0x16871f50fc07d0eb66e98ee3b42f2270eb3174ea)
+- [Verified receipt contract](https://explorer-test.qday.info/address/0x16871f50fc07d0eb66e98ee3b42f2270eb3174ea)
 - [Original payment](https://explorer-test.qday.info/tx/0xb7fb78232f821380a4ef85947fd7f5236d309c4d713ebfd6863753c7696b9c21)
 - [Partial refund](https://explorer-test.qday.info/tx/0x2bb92cd51e8bcd0a6f2da5d83c7887b2ab09fd45d0f436f398927387d5a1b7cc)
 
